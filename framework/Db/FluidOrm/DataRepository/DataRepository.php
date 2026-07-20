@@ -2,9 +2,9 @@
 
 namespace Framework\Db\FluidOrm\DataRepository;
 
+use LaraCore\Framework\Db\ExceptionTraits\InvalidArgumentException;
 use LaraCore\Framework\Db\FluidOrm\DataRepository\DataRepositoryInterface;
 use LaraCore\Framework\Db\FluidOrm\EntityManager\EntityManagerInterface;
-use LaraCore\Framework\Db\ExceptionTraits\InvalidArgumentException;
 
 class DataRepository implements DataRepositoryInterface
 {
@@ -13,7 +13,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * DataRepository constructor.
-   * 
+   *
    * @param EntityManagerInterface $entityManager
    */
   public function __construct(EntityManagerInterface $entityManager)
@@ -23,7 +23,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function find(int $id): array
@@ -39,7 +39,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findAll(): array
@@ -54,7 +54,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findBy(array $selectors = [], array $conditions = [], array $parameters = [], array $optional = []): array
@@ -69,7 +69,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findOneBy(array $conditions): array
@@ -85,7 +85,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return Object
    */
   public function findObjectBy(array $conditions = [], array $selectors = []): object
@@ -95,7 +95,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findBySearch(array $selectors = [], array $conditions = [], array $parameters = [], array $optional = []): array
@@ -110,7 +110,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findByIdAndDelete(array $conditions): bool
@@ -118,7 +118,7 @@ class DataRepository implements DataRepositoryInterface
     $this->isArray($conditions);
     try {
       $result = $this->findOneBy($conditions);
-      if ($result !== null && count($result) > 0) {
+      if (null !== $result && count($result) > 0) {
         $delete = $this->entityManager->getCrud()->delete($conditions);
         if ($delete) {
           return true;
@@ -132,7 +132,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findByIdAndUpdate(array $fields = [], int $id): bool
@@ -141,7 +141,7 @@ class DataRepository implements DataRepositoryInterface
     try {
       $getId = $this->entityManager->getCrud()->getSchemaId();
       $result = $this->findOneBy([$getId => $id]);
-      if ($result !== null && count($result) > 0) {
+      if (null !== $result && count($result) > 0) {
         $params = (!empty($fields)) ? array_merge([$getId => $id], $fields) : $fields;
         $update = $this->entityManager->getCrud()->update($params, [$getId => $id]);
         if ($update) {
@@ -156,7 +156,7 @@ class DataRepository implements DataRepositoryInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return array
    */
   public function findWithSearchAndPaging(object $request, array $args = []): array
@@ -164,10 +164,9 @@ class DataRepository implements DataRepositoryInterface
     return [];
   }
 
-
   /**
    * @inheritDoc
-   * 
+   *
    * @return self
    */
   public function findAndReturn(int $id, array $selectors = []): self

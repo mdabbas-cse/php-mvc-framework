@@ -22,7 +22,7 @@ class Hash
 
   /**
    * @function verify
-   * @param $password 
+   * @param $password
    * @param $hash
    * @return bool
    * @description verify if password is correct

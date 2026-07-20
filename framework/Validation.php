@@ -62,8 +62,8 @@ class Validation
           case self::RULE_UNIQUE:
             $className = $rule['class'];
             $uniqueAttribute = $rule['attribute'] ?? $attribute;
-            $tableName = (new $className)->tableName();
-            $user = (new QueryBuilder)->select($tableName, ['*'], [$uniqueAttribute => $value]);
+            $tableName = (new $className())->tableName();
+            $user = (new QueryBuilder())->select($tableName, ['*'], [$uniqueAttribute => $value]);
             if (!empty($user)) {
               $this->addError($attribute, self::RULE_UNIQUE, ['field' => $attribute]);
             }
@@ -86,22 +86,25 @@ class Validation
     }
     $this->errors[$attribute][] = $message;
   }
+
   public function errormessage()
   {
     return [
       'required' => 'This field is required',
-      'email' => 'This field must be a valid email address',
-      'min' => 'Min length of this field must be {min}',
-      'max' => 'Max length of this field must be {max}',
-      'match' => 'This field must be the same as {match}',
-      'unique' => 'Record with this {field} already exists',
+      'email'    => 'This field must be a valid email address',
+      'min'      => 'Min length of this field must be {min}',
+      'max'      => 'Max length of this field must be {max}',
+      'match'    => 'This field must be the same as {match}',
+      'unique'   => 'Record with this {field} already exists',
     ];
   }
+
   public function getErrors()
   {
     $errors = [];
-    if (empty($this->errors))
+    if (empty($this->errors)) {
       return false;
+    }
 
     foreach ($this->errors as $key => $value) {
       $errors[$key] = $value[0];

@@ -2,8 +2,6 @@
 
 namespace LaraCore\Framework\Console;
 
-use LaraCore\Framework\Console\Log;
-
 class ModelCommand
 {
   /**
@@ -27,7 +25,7 @@ class ModelCommand
       return ucfirst($item);
     }, $modelNameArray);
 
-    $modelNameSpace = "LaraCore\\App\\Models";
+    $modelNameSpace = 'LaraCore\\App\\Models';
     $modelsBasePath = 'app/Models';
 
     if (count($modelNameArray) > 1) {
@@ -69,5 +67,4 @@ class ModelCommand
     }
     Log::success("Model '$modelName' created successfully.");
   }
-
 }

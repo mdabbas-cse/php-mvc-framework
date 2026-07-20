@@ -6,28 +6,28 @@ interface CrudInterface
 {
   /**
    * Returns the storage schema name as string
-   * 
+   *
    * @return string
    */
   public function getSchema(): string;
 
   /**
    * Returns the primary key for the storage schema
-   * 
+   *
    * @return string
    */
   public function getSchemaID(): string;
 
   /**
    * Returns the last inserted ID
-   * 
+   *
    * @return int
    */
   public function lastID(): int;
 
   /**
    * Create method which inserts data within a storage table
-   * 
+   *
    * @param array $fields
    * @return bool
    */
@@ -35,7 +35,7 @@ interface CrudInterface
 
   /**
    * Returns a an array of database rows based on the individual supplied arguments
-   * 
+   *
    * @param array $selectors = []
    * @param array $conditions = []
    * @param array $parameters = []
@@ -46,7 +46,7 @@ interface CrudInterface
 
   /**
    * Update method which update 1 or more rows of data with in the storage table
-   * 
+   *
    * @param array $fields
    * @param string $primaryKey
    * @return bool
@@ -55,7 +55,7 @@ interface CrudInterface
 
   /**
    * Delete method which will permanently delete a row from the storage table
-   * 
+   *
    * @param array $conditions
    * @return bool
    */
@@ -63,7 +63,7 @@ interface CrudInterface
 
   /**
    * Search method which returns queried search results
-   * 
+   *
    * @param array $selectors = []
    * @param array $conditions = []
    * @return null|array
@@ -73,7 +73,7 @@ interface CrudInterface
   /**
    * Returns a custom query string. The second argument can assign and associate array
    * of conditions for the query string
-   * 
+   *
    * @param string $rawQuery
    * @param array|null $conditions
    * @param string $resultType

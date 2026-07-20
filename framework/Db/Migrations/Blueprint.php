@@ -6,8 +6,6 @@
 
 namespace LaraCore\Framework\Db\Migrations;
 
-use LaraCore\Framework\Db\Migrations\ForeignConstraint;
-
 /**
  * Class Blueprint
  * @package Your\Namespace\Migrations
@@ -266,7 +264,7 @@ final class Blueprint
    */
   public function default($value)
   {
-    $this->columns[count($this->columns) - 1] .= " DEFAULT " . $this->quoteDefault($value);
+    $this->columns[count($this->columns) - 1] .= ' DEFAULT ' . $this->quoteDefault($value);
     return $this;
   }
 
@@ -288,7 +286,7 @@ final class Blueprint
    */
   public function timestamps()
   {
-    $this->columns[] = "`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL, `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL";
+    $this->columns[] = '`created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL, `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL';
     return $this;
   }
 
@@ -331,8 +329,8 @@ final class Blueprint
       $definition .= ' NOT NULL';
     }
 
-    if ($this->currentColumnDefault !== null) {
-      $definition .= " DEFAULT " . $this->quoteDefault($this->currentColumnDefault);
+    if (null !== $this->currentColumnDefault) {
+      $definition .= ' DEFAULT ' . $this->quoteDefault($this->currentColumnDefault);
     }
 
     if ($this->currentColumnUnique) {
@@ -344,7 +342,7 @@ final class Blueprint
 
   /**
    * Specify add a new column to the table after a given column.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -356,18 +354,18 @@ final class Blueprint
 
   /**
    * Specify add a new column to the table first.
-   * 
+   *
    * @return $this
    */
   public function first()
   {
-    $this->columns[] = "FIRST";
+    $this->columns[] = 'FIRST';
     return $this;
   }
 
   /**
    * Specify add a new column to the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -379,7 +377,7 @@ final class Blueprint
 
   /**
    * Specify drop a column from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -391,7 +389,7 @@ final class Blueprint
 
   /**
    * Specify modify a column from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -403,7 +401,7 @@ final class Blueprint
 
   /**
    * Specify rename a column from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -415,7 +413,7 @@ final class Blueprint
 
   /**
    * Specify rename a table.
-   * 
+   *
    * @param string $tableName
    * @return $this
    */
@@ -427,7 +425,7 @@ final class Blueprint
 
   /**
    * Specify drop a table.
-   * 
+   *
    * @param string $tableName
    * @return $this
    */
@@ -439,7 +437,7 @@ final class Blueprint
 
   /**
    * Specify add a primary key to the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -451,7 +449,7 @@ final class Blueprint
 
   /**
    * Specify drop a primary key from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -463,7 +461,7 @@ final class Blueprint
 
   /**
    * Specify add a unique key to the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -475,7 +473,7 @@ final class Blueprint
 
   /**
    * Specify drop a unique key from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -487,7 +485,7 @@ final class Blueprint
 
   /**
    * Specify add a index to the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -499,7 +497,7 @@ final class Blueprint
 
   /**
    * Specify drop a index from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -511,7 +509,7 @@ final class Blueprint
 
   /**
    * Specify add a foreign key to the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -523,7 +521,7 @@ final class Blueprint
 
   /**
    * Specify drop a foreign key from the table.
-   * 
+   *
    * @param string $columnName
    * @return $this
    */
@@ -533,15 +531,14 @@ final class Blueprint
     return $this;
   }
 
-
   /**
-   * Specify references 
+   * Specify references
    */
 
   /**
    * Specify add a comment to the table.
-   * 
-   * @param string $columnName 
+   *
+   * @param string $columnName
    * @return $this
    */
   public function comment($columnName)
@@ -549,6 +546,7 @@ final class Blueprint
     $this->columns[] = "COMMENT $columnName";
     return $this;
   }
+
   /**
    * Quote the default value.
    *
@@ -559,7 +557,7 @@ final class Blueprint
   {
     if (is_string($value)) {
       return "'" . addslashes($value) . "'";
-    } elseif ($value === null) {
+    } elseif (null === $value) {
       return 'NULL';
     } else {
       return $value;

@@ -18,27 +18,27 @@ use LaraCore\Framework\Db\Model;
  */
 class BelongsTo extends Relation
 {
-    /** The PK column on the owner (parent) table. */
-    protected string $ownerKey;
+  /** The PK column on the owner (parent) table. */
+  protected string $ownerKey;
 
-    public function __construct(Model $parent, string $related, string $foreignKey, string $ownerKey)
-    {
-        $this->parent     = $parent;
-        $this->related    = $related;
-        $this->foreignKey = $foreignKey;
-        $this->ownerKey   = $ownerKey;
-    }
+  public function __construct(Model $parent, string $related, string $foreignKey, string $ownerKey)
+  {
+    $this->parent = $parent;
+    $this->related = $related;
+    $this->foreignKey = $foreignKey;
+    $this->ownerKey = $ownerKey;
+  }
 
-    /**
-     * Fetch the owning model or null.
-     *
-     * @return Model|null
-     */
-    public function getResults(): ?Model
-    {
-        return $this->related::where(
-            $this->ownerKey,
-            $this->parent->{$this->foreignKey}
-        )->first();
-    }
+  /**
+   * Fetch the owning model or null.
+   *
+   * @return Model|null
+   */
+  public function getResults(): ?Model
+  {
+    return $this->related::where(
+      $this->ownerKey,
+      $this->parent->{$this->foreignKey}
+    )->first();
+  }
 }

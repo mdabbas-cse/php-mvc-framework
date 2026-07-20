@@ -1,2 +1,842 @@
 parameters:
-    ignoreErrors:
+	ignoreErrors:
+		-
+			message: "#^Access to an undefined property LaraCore\\\\App\\\\Models\\\\Users\\:\\:\\$email\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\App\\\\Models\\\\Users\\:\\:\\$firstname\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\App\\\\Models\\\\Users\\:\\:\\$lastname\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\App\\\\Models\\\\Users\\:\\:\\$password\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Request\\:\\:\\$email\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Request\\:\\:\\$lastname\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Request\\:\\:\\$password\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Call to an undefined method LaraCore\\\\App\\\\Models\\\\Users\\:\\:getAll\\(\\)\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Call to an undefined method LaraCore\\\\App\\\\Models\\\\Users\\:\\:loadData\\(\\)\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Call to an undefined method LaraCore\\\\App\\\\Models\\\\Users\\:\\:save\\(\\)\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Call to an undefined method LaraCore\\\\Framework\\\\Request\\:\\:getBody\\(\\)\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Call to function compact\\(\\) contains undefined variable \\$model\\.$#"
+			count: 1
+			path: app/Http/Controllers/Auth/AuthController.php
+
+		-
+			message: "#^Method LaraCore\\\\App\\\\Mail\\\\WelcomeMail\\:\\:build\\(\\) should return LaraCore\\\\App\\\\Mail\\\\WelcomeMail but returns LaraCore\\\\Framework\\\\Mail\\\\Mailable\\.$#"
+			count: 1
+			path: app/Mail/WelcomeMail.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$config$#"
+			count: 1
+			path: framework/Application.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Components\\\\InputField\\:\\:\\$attribute\\.$#"
+			count: 8
+			path: framework/Components/InputField.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Components\\\\InputField\\:\\:\\$label\\.$#"
+			count: 2
+			path: framework/Components/InputField.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Components\\\\InputField\\:\\:\\$wrp_cls\\.$#"
+			count: 2
+			path: framework/Components/InputField.php
+
+		-
+			message: "#^Expression on left side of \\?\\? is not nullable\\.$#"
+			count: 1
+			path: framework/Components/InputsComponent.php
+
+		-
+			message: "#^Function button\\(\\) has invalid return type HTML\\.$#"
+			count: 1
+			path: framework/Components/InputsComponent.php
+
+		-
+			message: "#^Function button\\(\\) should return HTML but returns string\\.$#"
+			count: 1
+			path: framework/Components/InputsComponent.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for input\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 26$#"
+			count: 1
+			path: framework/Components/InputsComponent.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: framework/Console/MigrationCommand.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for run server with php \\-S localhost\\:8000\\)\\: Unexpected token \"server\", expected '\\(' at offset 26$#"
+			count: 1
+			path: framework/Console/Server.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: framework/Db/DataModel.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\DatabaseConnection\\:\\:\\$db \\(PDO\\) does not accept null\\.$#"
+			count: 1
+			path: framework/Db/DatabaseConnection.php
+
+		-
+			message: "#^If condition is always true\\.$#"
+			count: 4
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:execute\\(\\) with return type void returns bool but should not return anything\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$argument$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$conditions$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(\\)\\: Unexpected token \"\\\\n   \", expected type at offset 38$#"
+			count: 2
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^PHPDoc tag @return with type PDOStatement is incompatible with native type LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:\\$columns is never read, only written\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:\\$intoClass is never written, only read\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:\\$sql is never read, only written\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:\\$table is unused\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Property LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\:\\:\\$where is never read, only written\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 3
+			path: framework/Db/FluidOrm/DataMapper/DataMapper.php
+
+		-
+			message: """
+				#^PHPDoc tag @method has invalid value \\(getDatabaseCredentials
+				To get user define database credentials\\)\\: Unexpected token "\\\\n   \\* ", expected '\\(' at offset 39$#
+			"""
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperEnvironmentConfiguration.php
+
+		-
+			message: """
+				#^PHPDoc tag @method has invalid value \\(isCredentialValid
+				To check if user define database credentials is valid\\)\\: Unexpected token "\\\\n   \\* ", expected '\\(' at offset 34$#
+			"""
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperEnvironmentConfiguration.php
+
+		-
+			message: "#^PHPDoc tag @param for parameter \\$driver with type array is incompatible with native type string\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperEnvironmentConfiguration.php
+
+		-
+			message: "#^Result of && is always false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperEnvironmentConfiguration.php
+
+		-
+			message: "#^Class LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\Interfaces\\\\DatabaseConnectionInterface not found\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapperFactory\\:\\:create\\(\\) has invalid return type LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\Interfaces\\\\DataMapperInterface\\.$#"
+			count: 2
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapperFactory\\:\\:create\\(\\) should return LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\Interfaces\\\\DataMapperInterface but returns LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$databaseConnection$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$environmentConfiguration$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^Parameter \\#1 \\$pdo of class LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapper constructor expects PDO, LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\Interfaces\\\\DatabaseConnectionInterface given\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperFactory.php
+
+		-
+			message: "#^PHPDoc tag @return with type int\\|null is not subtype of native type int\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperInterface.php
+
+		-
+			message: "#^PHPDoc tag @return with type mixed is not subtype of native type LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapperInterface\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataMapper/DataMapperInterface.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.0\\: Required parameter \\$id follows optional parameter \\$fields\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepository.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$argument$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepository.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$conditions$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepository.php
+
+		-
+			message: "#^PHPDoc tag @return with type array is incompatible with native type bool\\.$#"
+			count: 2
+			path: framework/Db/FluidOrm/DataRepository/DataRepository.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataRepository\\\\DataRepositoryFactory\\:\\:create\\(\\) should return string but returns LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataRepository\\\\DataRepositoryInterface\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepositoryFactrory.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.0\\: Required parameter \\$id follows optional parameter \\$fields\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepositoryInterface.php
+
+		-
+			message: "#^PHPDoc tag @param has invalid value \\(int id\\)\\: Unexpected token \"id\", expected variable at offset 204$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepositoryInterface.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$condition$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepositoryInterface.php
+
+		-
+			message: "#^PHPDoc tag @throws with type Framework\\\\Db\\\\FluidOrm\\\\DataRepository\\\\Exceptions\\\\InvalidDataRepositoryException is not subtype of Throwable$#"
+			count: 1
+			path: framework/Db/FluidOrm/DataRepository/DataRepositoryInterface.php
+
+		-
+			message: "#^PHPDoc tag @param for parameter \\$conditions with type array\\|null is not subtype of native type array\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/CrudInterface.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$rawQuery$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/CrudInterface.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$resultType$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/CrudInterface.php
+
+		-
+			message: "#^PHPDoc tag @return with type array\\|null is not subtype of native type array\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/CrudInterface.php
+
+		-
+			message: "#^PHPDoc tag @return with type mixed is not subtype of native type array\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/CrudInterface.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$constraints$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/Curd.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$optional$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/Curd.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$primary_key$#"
+			count: 1
+			path: framework/Db/FluidOrm/EntityManager/Curd.php
+
+		-
+			message: "#^If condition is always true\\.$#"
+			count: 2
+			path: framework/Db/FluidOrm/FluidOrmManager.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for initialize the DataMapperFactory\\)\\: Unexpected token \"the\", expected '\\(' at offset 32$#"
+			count: 1
+			path: framework/Db/FluidOrm/FluidOrmManager.php
+
+		-
+			message: "#^Parameter \\#1 \\$dataMapper of class LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\EntityManager\\\\EntityManagerFactory constructor expects LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\DataMapper\\\\DataMapperInterface, LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\Interfaces\\\\DataMapperInterface given\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/FluidOrmManager.php
+
+		-
+			message: "#^Comparison operation \"\\<\" between int\\<0, max\\> and 0 is always false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:deleteQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:insertQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:rowQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:searchQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:selectQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilder\\:\\:updateQuery\\(\\) should return string but returns false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(buildQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(isQueryTypeValid\\)\\: Unexpected token \"\\\\n   \\*\", expected '\\(' at offset 33$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Variable \\$where in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilder.php
+
+		-
+			message: "#^Instanceof between string and LaraCore\\\\Framework\\\\Db\\\\FluidOrm\\\\QueryBuilder\\\\QueryBuilderInterface will always evaluate to false\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderFactory.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderFactory.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(deleteQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(insertQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(rowQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(searchQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(selectQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(updateQuery\\)\\: Unexpected token \"\\\\n   \\* \", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Db/FluidOrm/QueryBuilder/QueryBuilderInterface.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\Blueprint\\:\\:foreign\\(\\) should return \\$this\\(LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\Blueprint\\) but returns LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\ForeignConstraint\\.$#"
+			count: 1
+			path: framework/Db/Migrations/Blueprint.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\Blueprint\\:\\:quoteDefault\\(\\) should return string but returns mixed\\.$#"
+			count: 1
+			path: framework/Db/Migrations/Blueprint.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$columnName$#"
+			count: 1
+			path: framework/Db/Migrations/Blueprint.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\Migration\\:\\:buildColumns\\(\\) is unused\\.$#"
+			count: 1
+			path: framework/Db/Migrations/Migration.php
+
+		-
+			message: "#^PHPDoc tag @param for parameter \\$callback with type LaraCore\\\\Framework\\\\Db\\\\Migrations\\\\Blueprint is incompatible with native type callable\\.$#"
+			count: 1
+			path: framework/Db/Migrations/Migration.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 2
+			path: framework/Db/Model.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Db\\\\Relations\\\\Relation\\:\\:getResults\\(\\) has invalid return type LaraCore\\\\Framework\\\\Db\\\\Relations\\\\Collection\\.$#"
+			count: 1
+			path: framework/Db/Relations/Relation.php
+
+		-
+			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			count: 1
+			path: framework/Dotenv/Dotenv.php
+
+		-
+			message: "#^Deprecated in PHP 8\\.0\\: Required parameter \\$request follows optional parameter \\$alwaysTrue\\.$#"
+			count: 1
+			path: framework/Facades/Csrf.php
+
+		-
+			message: "#^Function include_file\\(\\) with return type void returns mixed but should not return anything\\.$#"
+			count: 1
+			path: framework/Helpers.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: framework/Helpers/Date.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Helpers\\\\Date\\:\\:setLocale\\(\\) should return int but returns bool\\.$#"
+			count: 1
+			path: framework/Helpers/Date.php
+
+		-
+			message: "#^PHPDoc tag @param for parameter \\$date with type int\\|string is not subtype of native type string\\.$#"
+			count: 1
+			path: framework/Helpers/Date.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for set json header\\)\\: Unexpected token \"json\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Interfaces/RequestInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for setUnauthorized header\\)\\: Unexpected token \"header\", expected '\\(' at offset 37$#"
+			count: 1
+			path: framework/Interfaces/RequestInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for json response\\)\\: Unexpected token \"response\", expected '\\(' at offset 26$#"
+			count: 1
+			path: framework/Interfaces/ResponseInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for redirect to another page\\)\\: Unexpected token \"to\", expected '\\(' at offset 30$#"
+			count: 1
+			path: framework/Interfaces/ResponseInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for route name\\)\\: Unexpected token \"name\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Interfaces/ResponseInterface.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check http authorization\\)\\: Unexpected token \"http\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is connect\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is delete\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is get\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is head\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is options\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is patch\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is post\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is put\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check request method is trace\\)\\: Unexpected token \"request\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for get all request body\\)\\: Unexpected token \"all\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for get request param\\)\\: Unexpected token \"request\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for get request params\\)\\: Unexpected token \"request\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for server request method\\)\\: Unexpected token \"request\", expected '\\(' at offset 28$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for set request params\\)\\: Unexpected token \"request\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for setUnauthorized\\)\\: Unexpected token \"\\\\n   \", expected '\\(' at offset 37$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for url path\\)\\: Unexpected token \"path\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^PHPDoc tag @return with type object is incompatible with native type array\\.$#"
+			count: 1
+			path: framework/Request.php
+
+		-
+			message: "#^Expression \"\\$this\" on a separate line does not do anything\\.$#"
+			count: 1
+			path: framework/Response.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Response\\:\\:route\\(\\) with return type void returns mixed but should not return anything\\.$#"
+			count: 1
+			path: framework/Response.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for json response\\)\\: Unexpected token \"response\", expected '\\(' at offset 26$#"
+			count: 1
+			path: framework/Response.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for redirect to another page\\)\\: Unexpected token \"to\", expected '\\(' at offset 30$#"
+			count: 1
+			path: framework/Response.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for route name\\)\\: Unexpected token \"name\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/Response.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:dispatch\\(\\) with return type void returns LaraCore\\\\Framework\\\\View but should not return anything\\.$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:dispatch\\(\\) with return type void returns mixed but should not return anything\\.$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:group\\(\\) should return static\\(LaraCore\\\\Framework\\\\Routers\\\\Router\\) but return statement is missing\\.$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^Method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:route\\(\\) should return string but returns null\\.$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$method$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^PHPDoc tag @param references unknown parameter\\: \\$uri$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^Static access to instance property LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:\\$middlewares\\.$#"
+			count: 2
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^Static property LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:\\$useApiPrefix \\(string\\) does not accept true\\.$#"
+			count: 1
+			path: framework/Routers/Router.php
+
+		-
+			message: "#^PHPDoc tag @param has invalid value \\(string \\| middleware instance \\$middleware\\)\\: Unexpected token \"instance\", expected variable at offset 114$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 105$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 114$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 138$#"
+			count: 2
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 139$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 140$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 141$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 142$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 148$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 164$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^PHPDoc tag @return has invalid value \\(@RouterInterface\\)\\: Unexpected token \"@RouterInterface\", expected type at offset 172$#"
+			count: 1
+			path: framework/Routers/RouterInterface.php
+
+		-
+			message: "#^Class LaraCore\\\\Framework\\\\Db\\\\QueryBuilder constructor invoked with 0 parameters, 1\\-2 required\\.$#"
+			count: 1
+			path: framework/Validation.php
+
+		-
+			message: "#^Variable \\$user in empty\\(\\) always exists and is not falsy\\.$#"
+			count: 1
+			path: framework/Validation.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for check error by key\\)\\: Unexpected token \"error\", expected '\\(' at offset 27$#"
+			count: 1
+			path: framework/View.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for get error by key\\)\\: Unexpected token \"error\", expected '\\(' at offset 25$#"
+			count: 1
+			path: framework/View.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for getErrors\\)\\: Unexpected token \"\\\\n   \\*\", expected '\\(' at offset 30$#"
+			count: 1
+			path: framework/View.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for hasErrors\\)\\: Unexpected token \"\\\\n   \\*\", expected '\\(' at offset 30$#"
+			count: 1
+			path: framework/View.php
+
+		-
+			message: "#^PHPDoc tag @method has invalid value \\(for setErrors\\)\\: Unexpected token \"\\\\n   \\*\", expected '\\(' at offset 30$#"
+			count: 1
+			path: framework/View.php
+
+		-
+			message: "#^Method LaraCore\\\\Tests\\\\Feature\\\\Http\\\\Controllers\\\\HomeControllerTest\\:\\:makeRequest\\(\\) is unused\\.$#"
+			count: 1
+			path: tests/Feature/Http/Controllers/HomeControllerTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Framework\\\\Db\\\\Model\\:\\:\\$name\\.$#"
+			count: 1
+			path: tests/Integration/Db/ModelCrudTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Tests\\\\Fixtures\\\\TestUser\\:\\:\\$name\\.$#"
+			count: 5
+			path: tests/Integration/Db/ModelCrudTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Tests\\\\Fixtures\\\\TestUser\\:\\:\\$name\\.$#"
+			count: 1
+			path: tests/Integration/Db/QueryBuilderIntegrationTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Tests\\\\Fixtures\\\\TestUser\\:\\:\\$active\\.$#"
+			count: 1
+			path: tests/Unit/Db/ModelTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Tests\\\\Fixtures\\\\TestUser\\:\\:\\$age\\.$#"
+			count: 1
+			path: tests/Unit/Db/ModelTest.php
+
+		-
+			message: "#^Access to an undefined property LaraCore\\\\Tests\\\\Fixtures\\\\TestUser\\:\\:\\$name\\.$#"
+			count: 4
+			path: tests/Unit/Db/ModelTest.php
+
+		-
+			message: "#^Call to an undefined static method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:delete\\(\\)\\.$#"
+			count: 1
+			path: tests/Unit/Routers/RouterTest.php
+
+		-
+			message: "#^Call to an undefined static method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:get\\(\\)\\.$#"
+			count: 5
+			path: tests/Unit/Routers/RouterTest.php
+
+		-
+			message: "#^Call to an undefined static method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:patch\\(\\)\\.$#"
+			count: 1
+			path: tests/Unit/Routers/RouterTest.php
+
+		-
+			message: "#^Call to an undefined static method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:post\\(\\)\\.$#"
+			count: 2
+			path: tests/Unit/Routers/RouterTest.php
+
+		-
+			message: "#^Call to an undefined static method LaraCore\\\\Framework\\\\Routers\\\\Router\\:\\:put\\(\\)\\.$#"
+			count: 1
+			path: tests/Unit/Routers/RouterTest.php

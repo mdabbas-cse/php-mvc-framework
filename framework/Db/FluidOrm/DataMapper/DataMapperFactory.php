@@ -8,10 +8,9 @@ use LaraCore\Framework\Db\FluidOrm\Interfaces\DataMapperInterface;
 
 class DataMapperFactory
 {
-
   /**
    * Main constructor Class
-   * 
+   *
    * return void
    */
   public function __construct()
@@ -20,13 +19,12 @@ class DataMapperFactory
 
   /**
    * Create data mapper
-   * 
+   *
    * @param string $databaseConnection
    * @param string $environmentConfiguration
    * @throws BaseUnexpectedValueException
    * @return DataMapperInterface
    */
-
   public function create(string $databaseConnectionString, string $dataMapperEnvironmentConfiguration): DataMapperInterface
   {
     // Create databaseConnection Object and pass the database credentials in

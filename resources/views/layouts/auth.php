@@ -21,9 +21,9 @@ use LaraCore\Framework\Helpers\FlashMessages;
 
 <body>
 
-  <?php include('navbar.php') ?>
+  <?php include 'navbar.php'?>
   <div class="container" style="width: 50%;">
-    <?php (new FlashMessages)->getFlash('success'); ?>
+    <?php (new FlashMessages())->getFlash('success'); ?>
   </div>
   <?= $this->content('body'); ?>
 

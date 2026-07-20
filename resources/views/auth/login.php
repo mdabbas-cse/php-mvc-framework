@@ -18,31 +18,31 @@
         <div class="mb-3">
           <?=
           input([
-            'label' => 'Email address',
-            'type' => 'text',
-            'name' => 'email',
-            'id' => 'email',
+            'label'       => 'Email address',
+            'type'        => 'text',
+            'name'        => 'email',
+            'id'          => 'email',
             'placeholder' => 'Enter your name',
             // 'required' => true,
             'error' => $this->errors['name'] ?? false
           ])
-          ?>
+?>
         </div>
         <div class="mb-3">
           <?=
-          input([
-            'label' => 'Password',
-            'type' => 'password',
-            'name' => 'password',
-            'id' => 'password',
-            'placeholder' => 'Enter your password',
-            // 'required' => true,
-            'error' => $this->errors['password'] ?? false
-          ])
-          ?>
+input([
+  'label'       => 'Password',
+  'type'        => 'password',
+  'name'        => 'password',
+  'id'          => 'password',
+  'placeholder' => 'Enter your password',
+  // 'required' => true,
+  'error' => $this->errors['password'] ?? false
+])
+?>
         </div>
         <?= button([
-          'type' => 'submit',
+          'type'  => 'submit',
           'label' => 'Submit',
         ]) ?>
       </form>

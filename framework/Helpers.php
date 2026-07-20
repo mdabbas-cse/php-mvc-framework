@@ -1,6 +1,5 @@
 <?php
 
-use LaraCore\Framework\Configuration;
 use LaraCore\Framework\Helpers\Errors;
 use LaraCore\Framework\Helpers\Values;
 use LaraCore\Framework\Mail\Mailable;
@@ -105,7 +104,7 @@ if (!function_exists('view')) {
   /**
    * @function view
    * @param string $viewName
-   * @param array $data 
+   * @param array $data
    * @param string $layout
    * @return View template
    */
@@ -145,7 +144,6 @@ if (!function_exists('assets')) {
   }
 }
 
-
 if (!function_exists('css')) {
   /**
    * @function css
@@ -180,10 +178,10 @@ if (!function_exists('app_url')) {
    */
   function app_url($path = null)
   {
-    $config = require(ROOT . DS . 'config' . DS . 'Config.php');
+    $config = require ROOT . DS . 'config' . DS . 'Config.php';
     $appConfig = $config['app'];
     if (!isset($appConfig['root'])) {
-      throw new Exception("App root not found");
+      throw new Exception('App root not found');
     }
     $url = trim($appConfig['root'], '/');
     $path = trim($path, '/');
@@ -215,7 +213,6 @@ if (!function_exists('errors')) {
   }
 }
 
-
 if (!function_exists('path')) {
   /**
    * @function for create or check path is exist
@@ -237,9 +234,9 @@ if (!function_exists('path')) {
 
 /**
  * @function for get Document root or base path
- * 
+ *
  * @param string $path
- * 
+ *
  * @return string
  */
 if (!function_exists('base_path')) {
@@ -255,9 +252,9 @@ if (!function_exists('base_path')) {
 if (!function_exists('include_file')) {
   /**
    * @function for include file
-   * 
+   *
    * @param string $path
-   * 
+   *
    * @return void
    */
   function include_file($path)
@@ -273,9 +270,9 @@ if (!function_exists('include_file')) {
   if (!function_exists('makeDir')) {
     /**
      * if directory not exist then create directory or return directory path
-     * 
+     *
      * @param string $path
-     * 
+     *
      * @return string $path
      */
     function makeDir($path)
@@ -289,8 +286,6 @@ if (!function_exists('include_file')) {
     }
   }
 }
-
-
 
 if (!function_exists('send_mail')) {
   function send_mail(Mailable $mailable): bool

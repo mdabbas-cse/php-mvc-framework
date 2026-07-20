@@ -21,9 +21,9 @@ class UserFactory extends Factory
     $data = $this->definition();
     $this->make(Users::class, $data);
   }
+
   public static function new()
   {
-    return new static;
+    return new static();
   }
-
 }

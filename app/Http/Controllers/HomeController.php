@@ -12,12 +12,13 @@ class HomeController extends Controller
   {
     parent::__construct();
   }
+
   public function index(Request $request, Response $response)
   {
     dd($request->all());
     $data = [
       'title' => 'Home Page',
-      'name' => 'LaraCore Framework'
+      'name'  => 'LaraCore Framework'
     ];
     // return view('home', $data);
     return $this->view('home', $data);
@@ -27,7 +28,7 @@ class HomeController extends Controller
   {
     $data = [
       'title' => 'List Page',
-      'name' => 'LaraCore Framework'
+      'name'  => 'LaraCore Framework'
     ];
     // return view('home', $data);
     return $this->view('home', $data);

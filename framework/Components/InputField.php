@@ -2,7 +2,6 @@
 
 namespace LaraCore\Framework\Components;
 
-
 class InputField
 {
   public $attributes;

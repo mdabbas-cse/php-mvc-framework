@@ -3,14 +3,13 @@
 namespace LaraCore\Framework\Console;
 
 use LaraCore\Database\Seeders\DatabaseSeeder;
-use LaraCore\Framework\Console\Log;
 
 class SeederCommand
 {
   public static function run($argv)
   {
     if (!isset($argv[2])) {
-      Log::warning("Usage: php laracore db:seed <seeder>");
+      Log::warning('Usage: php laracore db:seed <seeder>');
       exit(1);
     }
 
@@ -31,8 +30,6 @@ class SeederCommand
     $databaseSeeder = new DatabaseSeeder();
     $databaseSeeder->run();
 
-    Log::info("Database seeded successfully");
+    Log::info('Database seeded successfully');
   }
-
-
 }

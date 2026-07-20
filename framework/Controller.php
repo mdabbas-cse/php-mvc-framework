@@ -2,14 +2,13 @@
 
 namespace LaraCore\Framework;
 
-use LaraCore\Framework\Validation;
 use LaraCore\Framework\Interfaces\ControllerInterface;
-use LaraCore\Framework\View;
 
 abstract class Controller implements ControllerInterface
 {
   protected $view;
   protected $validate;
+
   public function __construct()
   {
     // parent::__construct();
@@ -36,10 +35,12 @@ abstract class Controller implements ControllerInterface
     }
     return $checkValidation;
   }
+
   public function isValidate()
   {
     return $this->validate->isValidate();
   }
+
   public function errors()
   {
     return $this->validate->getErrors();

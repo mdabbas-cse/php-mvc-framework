@@ -15,6 +15,7 @@ class AuthController extends Controller
     parent::__construct();
     $this->setLayout('auth');
   }
+
   public function loginForm()
   {
     return $this->view('auth/login');
@@ -43,10 +44,10 @@ class AuthController extends Controller
       $this->validation(
         $request,
         [
-          'firstname' => ['required'],
-          'lastname' => ['required'],
-          'email' => ['required', 'email', ['unique', 'class' => Users::class]],
-          'password' => ['required', ['min', 'min' => 2], ['max', 'max' => 12]],
+          'firstname'       => ['required'],
+          'lastname'        => ['required'],
+          'email'           => ['required', 'email', ['unique', 'class' => Users::class]],
+          'password'        => ['required', ['min', 'min' => 2], ['max', 'max' => 12]],
           'confirmPassword' => ['required', ['match', 'match' => 'password']],
         ]
       );
@@ -57,7 +58,7 @@ class AuthController extends Controller
         $users->email = $request->email;
         $users->password = $request->password;
         $users->save();
-        (new FlashMessages)->setFlash('success', 'User created successfully');
+        (new FlashMessages())->setFlash('success', 'User created successfully');
         return $response->redirect('auth-login');
       }
       $response->redirect('auth-register');

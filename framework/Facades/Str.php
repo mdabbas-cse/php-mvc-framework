@@ -14,7 +14,7 @@ class Str
    * @param string $continue
    * @return string
    */
-  public static function limit(string $text, int $length = 50, string $continue = "..."): string
+  public static function limit(string $text, int $length = 50, string $continue = '...'): string
   {
     if (\strlen($text) > $length) {
       $text = \substr($text, 0, $length) . $continue;
@@ -30,9 +30,9 @@ class Str
    */
   public static function rand(int $length = 5, bool $unique = false): string
   {
-    $q = "QWERTYUIOPASDFHJKLZXCVBNMqwertyuopasdfghjklizxcvbnm0987654321";
+    $q = 'QWERTYUIOPASDFHJKLZXCVBNMqwertyuopasdfghjklizxcvbnm0987654321';
     $q_count = \strlen($q) - 1;
-    $r = "";
+    $r = '';
     for ($x = $length; $x > 0; $x--) {
       $i = random_int(0, $q_count);
       $r .= $q[$i];

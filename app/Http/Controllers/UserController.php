@@ -12,6 +12,7 @@ class UserController extends Controller
     // return view('users');
     return $this->view('users');
   }
+
   public function store(Request $request)
   {
     if ($request->isPost()) {
@@ -19,7 +20,6 @@ class UserController extends Controller
       dd($data);
     }
   }
-
 
   public function show(Request $request)
   {

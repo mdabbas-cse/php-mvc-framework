@@ -4,7 +4,6 @@ namespace LaraCore\Framework;
 
 class View
 {
-
   public $_head;
   public $_body;
   public $_script;
@@ -21,8 +20,8 @@ class View
     $viewString = implode(DS, $viewAry);
     $resourceFile = ROOT . DS . 'resources' . DS . 'views';
     if (file_exists($resourceFile . DS . $viewString . '.php')) {
-      include($resourceFile . DS . $viewString . '.php');
-      include($resourceFile . DS . 'layouts' . DS . $this->_layout . '.php');
+      include $resourceFile . DS . $viewString . '.php';
+      include $resourceFile . DS . 'layouts' . DS . $this->_layout . '.php';
     } else {
       die('The view "' . $viewName . '" does not exists!');
     }
@@ -30,11 +29,11 @@ class View
 
   public function content($type)
   {
-    if ($type === 'head') {
+    if ('head' === $type) {
       return $this->_head;
-    } elseif ($type === 'body') {
+    } elseif ('body' === $type) {
       return $this->_body;
-    } elseif ($type === 'script') {
+    } elseif ('script' === $type) {
       return $this->_script;
     }
     return false;
@@ -48,11 +47,11 @@ class View
 
   public function end()
   {
-    if ($this->_outBuffer == 'head') {
+    if ('head' === $this->_outBuffer) {
       $this->_head = ob_get_clean();
-    } elseif ($this->_outBuffer == 'body') {
+    } elseif ('body' === $this->_outBuffer) {
       $this->_body = ob_get_clean();
-    } elseif ($this->_outBuffer == 'script') {
+    } elseif ('script' === $this->_outBuffer) {
       $this->_script = ob_get_clean();
     } else {
       die('Please! run first start() method.');
@@ -75,8 +74,8 @@ class View
   }
 
   /**
-   * @method for setErrors 
-   * 
+   * @method for setErrors
+   *
    * @param $errors
    * @return void
    */
@@ -86,8 +85,8 @@ class View
   }
 
   /**
-   * @method for getErrors 
-   * 
+   * @method for getErrors
+   *
    * @return array
    */
   public function errors()
@@ -96,8 +95,8 @@ class View
   }
 
   /**
-   * @method for hasErrors 
-   * 
+   * @method for hasErrors
+   *
    * @return bool
    */
   public function hasErrors()
@@ -106,8 +105,8 @@ class View
   }
 
   /**
-   * @method for get error by key 
-   * 
+   * @method for get error by key
+   *
    * @param $key
    * @return string
    */
@@ -118,7 +117,7 @@ class View
 
   /**
    * @method for check error by key
-   * 
+   *
    * @param $key
    * @return bool
    */

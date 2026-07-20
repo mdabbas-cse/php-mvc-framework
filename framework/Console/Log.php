@@ -14,16 +14,16 @@ class Log
   {
     $msg = [
       'success' => "\033[32m" . $message . "\033[0m\n",
-      'error' => "\033[31m" . $message . "\033[0m\n",
+      'error'   => "\033[31m" . $message . "\033[0m\n",
       'warning' => "\033[33m" . $message . "\033[0m\n",
-      'info' => "\033[34m" . $message . "\033[0m\n",
+      'info'    => "\033[34m" . $message . "\033[0m\n",
     ];
     echo $msg[$status];
   }
 
   /**
    * Summary of success
-   * 
+   *
    * @param mixed $message
    * @return void
    */

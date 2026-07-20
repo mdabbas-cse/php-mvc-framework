@@ -18,16 +18,16 @@ use LaraCore\Framework\Db\Collection;
  */
 class HasMany extends Relation
 {
-    /**
-     * Fetch all related models as a Collection.
-     *
-     * @return Collection
-     */
-    public function getResults(): Collection
-    {
-        return $this->related::where(
-            $this->foreignKey,
-            $this->parent->{$this->localKey}
-        )->get();
-    }
+  /**
+   * Fetch all related models as a Collection.
+   *
+   * @return Collection
+   */
+  public function getResults(): Collection
+  {
+    return $this->related::where(
+      $this->foreignKey,
+      $this->parent->{$this->localKey}
+    )->get();
+  }
 }

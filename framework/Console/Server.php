@@ -1,4 +1,5 @@
 <?php
+
 namespace LaraCore\Framework\Console;
 
 class Server

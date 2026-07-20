@@ -61,6 +61,7 @@ CS_EXIT=0
     --allow-risky=yes \
     --ansi \
     --show-progress=dots \
+    --sequential \
     -v || CS_EXIT=$?
 
 # Exit codes:

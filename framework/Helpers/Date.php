@@ -27,7 +27,7 @@ class Date
    * Date reformat
    * @param string|int $date
    * @param string $format
-   * @return string 
+   * @return string
    */
   public static function format(string $date, string $format = 'd.m.Y'): string
   {
@@ -64,19 +64,22 @@ class Date
     $time = ($time < 1) ? 1 : $time;
     $tokens = [
       31536000 => 'year',
-      2592000 => 'month',
-      604800 => 'week',
-      86400 => 'day',
-      3600 => 'hour',
-      60 => 'minute',
-      1 => 'second'
+      2592000  => 'month',
+      604800   => 'week',
+      86400    => 'day',
+      3600     => 'hour',
+      60       => 'minute',
+      1        => 'second'
     ];
 
     foreach ($tokens as $unit => $text) {
-      if ($time < $unit)
+      if ($time < $unit) {
         continue;
+      }
       $numberOfUnits = floor($time / $unit);
       return $numberOfUnits . ' ' . $text . (($numberOfUnits > 1) ? 's' : '');
     }
+
+    return '0 seconds';
   }
 }

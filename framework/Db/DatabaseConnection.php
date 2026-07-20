@@ -30,16 +30,16 @@ class DatabaseConnection implements DatabaseConnectionInterface
 
   /**
    * Create a new database connection
-   * 
+   *
    * @return PDO
    */
   public function open(): PDO
   {
     try {
       $params = [
-        PDO::ATTR_EMULATE_PREPARES => false,
-        PDO::ATTR_PERSISTENT => true,
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+        PDO::ATTR_PERSISTENT         => true,
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ
       ];
       $this->db = new PDO(
@@ -56,7 +56,7 @@ class DatabaseConnection implements DatabaseConnectionInterface
 
   /**
    * Close database connection
-   * 
+   *
    * @return void
    */
   public function close(): void

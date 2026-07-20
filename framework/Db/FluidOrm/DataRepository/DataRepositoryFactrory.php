@@ -13,12 +13,11 @@ class DataRepositoryFactory
 
   /**
    * DataRepositoryFactory constructor.
-   * 
+   *
    * @param string $crudIdentifier
    * @param string $tableSchema
    * @param string $tableSchemaID
    */
-
   public function __construct(string $crudIdentifier, string $tableSchema, string $tableSchemaID)
   {
     $this->crudIdentifier = $crudIdentifier;

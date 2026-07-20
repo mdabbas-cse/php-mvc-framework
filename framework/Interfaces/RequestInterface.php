@@ -9,6 +9,7 @@ interface RequestInterface
    * @return string
    */
   public function uri(): string;
+
   /**
    * Method which is used to get the method
    * @return string
@@ -63,4 +64,24 @@ interface RequestInterface
    */
   public function isHead(): bool;
 
+  /**
+   * Reads the "Authorization: Bearer <token>" header
+   *
+   * @return string|null null when the header is missing entirely,
+   *                      empty string when present but not a valid Bearer token,
+   *                      otherwise the token value.
+   */
+  public function isHttpAuthorizedOrFail();
+
+  /**
+   * @method for set json header
+   * @return void
+   */
+  public function setJsonHeader();
+
+  /**
+   * @method for setUnauthorized header
+   * @return void
+   */
+  public function setUnauthorizedHeader();
 }

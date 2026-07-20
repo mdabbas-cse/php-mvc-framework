@@ -1,6 +1,5 @@
 <?php
 
-
 namespace LaraCore\Framework\Db\FluidOrm\QueryBuilder\Exceptions;
 
 use Exception;

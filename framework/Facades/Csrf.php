@@ -2,7 +2,6 @@
 
 namespace LaraCore\Framework\Facades;
 
-use LaraCore\Framework\Facades\Str;
 use LaraCore\Framework\Request;
 
 class Csrf
@@ -10,7 +9,7 @@ class Csrf
   /**
    * Csrf will change timeout is when finish
    */
-  static $timeOut = (10 * 60);
+  public static $timeOut = (10 * 60);
 
   /**
    * Show csrf input
@@ -26,8 +25,9 @@ class Csrf
    */
   public static function get(): string
   {
-    if ((!@$_SESSION['csrf_token'] || time() > @$_SESSION['csrf_token_timeout']))
+    if ((!@$_SESSION['csrf_token'] || time() > @$_SESSION['csrf_token_timeout'])) {
       self::set();
+    }
     return $_SESSION['csrf_token'];
   }
 
@@ -66,8 +66,9 @@ class Csrf
    */
   public static function check($alwaysTrue = false, Request $request): bool
   {
-    if (($request->isGet() && $request->input('_token') !== self::get()) && $alwaysTrue !== true)
+    if (($request->isGet() && $request->input('_token') !== self::get()) && true !== $alwaysTrue) {
       return false;
+    }
     return true;
   }
 }

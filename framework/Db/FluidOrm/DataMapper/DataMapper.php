@@ -5,7 +5,6 @@ namespace LaraCore\Framework\Db\FluidOrm\DataMapper;
 use Exception;
 use LaraCore\Framework\Db\ExceptionTraits\InvalidArgumentException;
 use LaraCore\Framework\Db\FluidOrm\Exceptions\DataMapperException;
-use LaraCore\Framework\Db\FluidOrm\DataMapper\DataMapperInterface;
 use PDO;
 use PDOStatement;
 use Throwable;
@@ -58,7 +57,7 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return self
    */
   public function prepare(string $sql): self
@@ -70,7 +69,7 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return
    */
   public function bind($value)
@@ -97,7 +96,7 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @Exception DataMapperException
    * @return PDOStatement
    */
@@ -116,7 +115,7 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @Exception DataMapperException
    * @return PDOStatement
    */
@@ -135,20 +134,20 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return PDOStatement
    */
   public function bindParameters(array $fields, bool $isSearch = false): self
   {
     if (is_array($fields)) {
-      $isSearch === false ? $this->bindValues($fields) : $this->bindSearchValues($fields);
+      false === $isSearch ? $this->bindValues($fields) : $this->bindSearchValues($fields);
     }
     return $this;
   }
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return Int
    */
   public function numRows(): int
@@ -161,18 +160,19 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
-   * @return 
+   *
+   * @return
    */
   public function execute()
   {
-    if ($this->statement)
+    if ($this->statement) {
       return $this->statement->execute();
+    }
   }
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return Object
    */
   public function result(): object|false
@@ -198,7 +198,7 @@ class DataMapper implements DataMapperInterface
 
   /**
    * @InheritDoc
-   * 
+   *
    * @return int
    */
   public function getLastId(): int

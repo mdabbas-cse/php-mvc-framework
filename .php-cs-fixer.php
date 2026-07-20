@@ -1,6 +1,12 @@
 <?php
 
+$finder = PhpCsFixer\Finder::create()
+  ->in(__DIR__)
+  ->exclude(['vendor', 'storage', 'bootstrap/cache'])
+  ->name('*.php');
+
 return (new PhpCsFixer\Config())
+  ->setFinder($finder)
   ->setRules([
     '@PSR12'                                 => true,
     'array_indentation'                      => true,

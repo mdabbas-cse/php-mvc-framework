@@ -7,7 +7,7 @@ use LaraCore\Framework\Request;
 interface ControllerInterface
 {
   /**
-   * 
+   *
    */
   public function view($viewName, $data = []);
 

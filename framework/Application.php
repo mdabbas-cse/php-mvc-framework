@@ -1,71 +1,68 @@
 <?php
 
 /**
- * Application class for Lara Framework to control hold app config and run app 
- * to communicate with router, kernel, request, response, controller, model, view, 
+ * Application class for Lara Framework to control hold app config and run app
+ * to communicate with router, kernel, request, response, controller, model, view,
  * @package Lara/Framework
- * 
+ *
  * @license MIT
- * 
+ *
  * @version 1.0.0
- * 
+ *
  * @since 1.0.0
- * 
- * @link 
- * 
+ *
+ * @link
+ *
  */
 
 namespace LaraCore\Framework;
 
 use LaraCore\Framework\Console\Command;
 use LaraCore\Framework\Dotenv\Dotenv;
-use LaraCore\Framework\Interfaces\RequestInterface;
 use LaraCore\Framework\Routers\Router;
-use LaraCore\Framework\Routers\RouterInterface;
 
 final class Application
 {
-
   /**
    * Application config
-   * 
+   *
    * @var array
    */
   protected $config = [];
 
   /**
    * All application config
-   * 
+   *
    * @var array
    */
   protected $allConfig = [];
 
   /**
    * Application instance
-   * 
+   *
    * @var Application
    */
   protected static $instance;
 
   /**
    * Application request
-   * 
+   *
    * @var Request $request
    */
   protected $request;
 
   /**
    * Application response
-   * 
+   *
    * @var Response $response
    */
   protected $response;
 
   /**
    * Application constructor
-   * 
+   *
    * @param array $config
-   * 
+   *
    * @return void
    */
   public function __construct()
@@ -84,7 +81,7 @@ final class Application
 
   /**
    * Get application instance
-   * 
+   *
    * @return Application
    */
   public static function getInstance()
@@ -102,7 +99,7 @@ final class Application
 
   /**
    * Run application
-   * 
+   *
    * @return void
    */
   public function run()
@@ -115,7 +112,7 @@ final class Application
 
   /**
    * Load application config
-   * 
+   *
    * @return void
    */
   protected function loadAppConfig()
@@ -125,7 +122,7 @@ final class Application
 
   /**
    * Register error handler
-   * 
+   *
    * @return void
    */
   protected function registerErrorHandler()
@@ -135,7 +132,7 @@ final class Application
 
   /**
    * Register shutdown handler
-   * 
+   *
    * @return void
    */
   protected function registerShutdownHandler()
@@ -145,7 +142,7 @@ final class Application
 
   /**
    * Register routes
-   * 
+   *
    * @return void
    */
   protected function registerRoutes()
@@ -156,7 +153,7 @@ final class Application
 
   /**
    * Register API routes
-   * 
+   *
    * @return void
    */
   protected function registerApiRoutes()
@@ -167,7 +164,7 @@ final class Application
 
   /**
    * Register middlewares
-   * 
+   *
    * @return void
    */
   protected function registerMiddlewares()
@@ -178,7 +175,7 @@ final class Application
 
   /**
    * Dispatch route
-   * 
+   *
    * @return void
    */
   protected function dispatch()
@@ -188,12 +185,12 @@ final class Application
 
   /**
    * Error handler
-   * 
+   *
    * @param int $errno
    * @param string $errstr
    * @param string $errorFile
    * @param int $errorLine
-   * 
+   *
    * @return bool
    */
   public function errorHandler($errno, $errstr, $errorFile, $errorLine)
@@ -203,8 +200,8 @@ final class Application
     // $this->displayError($errno, $errstr, $errorFile, $errorLine);
 
     return true;
-
   }
+
   protected function logError($errno, $errstr, $errorFile, $errorLine)
   {
     $dir = makeDir('storage/logs');
@@ -212,12 +209,12 @@ final class Application
     $errorFilePath = $dir . DS . 'error.log';
 
     error_log(
-      "[" . date('Y-m-d H:i:s') . "] Error number: {$errno} | Error string: {$errstr} | Error file: {$errorFile} | Error line: {$errorLine} \n",
+      '[' . date('Y-m-d H:i:s') . "] Error number: {$errno} | Error string: {$errstr} | Error file: {$errorFile} | Error line: {$errorLine} \n",
       3,
       $errorFilePath
     );
-
   }
+
   protected function displayError($severity, $messages, $file, $line, $responseCode = 500)
   {
     http_response_code($responseCode);
@@ -231,13 +228,13 @@ final class Application
 
   /**
    * Shutdown handler
-   * 
+   *
    * @return void
    */
   public function shutdownHandler()
   {
     $error = error_get_last();
-    if (!empty($error) && $error['type'] === E_ERROR) {
+    if (!empty($error) && E_ERROR === $error['type']) {
       $this->errorHandler($error['type'], $error['message'], $error['file'], $error['line']);
     }
   }
@@ -247,7 +244,7 @@ final class Application
    */
   public function loadHelpers()
   {
-    require_once(ROOT . DS . 'framework' . DS . 'Helpers.php');
+    require_once ROOT . DS . 'framework' . DS . 'Helpers.php';
   }
 
   public function loadDotEnv()
@@ -258,7 +255,7 @@ final class Application
 
   /**
    * Run console command
-   * 
+   *
    * @param array $argv
    */
   public function runConsoleCommand($argv)

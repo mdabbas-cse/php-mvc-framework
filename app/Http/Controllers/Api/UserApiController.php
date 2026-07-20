@@ -11,30 +11,30 @@ class UserApiController extends Controller
     // generate 5 dummy users
     $data = [
       'success' => true,
-      'users' => [
+      'users'   => [
         [
-          'id' => 1,
-          'name' => 'John Doe',
+          'id'    => 1,
+          'name'  => 'John Doe',
           'email' => ''
         ],
         [
-          'id' => 2,
-          'name' => 'Jane Doe',
+          'id'    => 2,
+          'name'  => 'Jane Doe',
           'email' => ''
         ],
         [
-          'id' => 3,
-          'name' => 'John Smith',
+          'id'    => 3,
+          'name'  => 'John Smith',
           'email' => ''
         ],
         [
-          'id' => 4,
-          'name' => 'Jane Smith',
+          'id'    => 4,
+          'name'  => 'Jane Smith',
           'email' => ''
         ],
         [
-          'id' => 5,
-          'name' => 'John Doe',
+          'id'    => 5,
+          'name'  => 'John Doe',
           'email' => ''
         ],
       ]
@@ -47,9 +47,9 @@ class UserApiController extends Controller
     $req = $request->all();
     $data = [
       'success' => true,
-      'user' => [
-        'id' => $req->id,
-        'name' => 'John Doe',
+      'user'    => [
+        'id'    => $req->id,
+        'name'  => 'John Doe',
         'email' => ''
       ]
     ];

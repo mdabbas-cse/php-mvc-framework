@@ -4,10 +4,9 @@ namespace LaraCore\Framework\Db\FluidOrm\DataRepository;
 
 interface DataRepositoryInterface
 {
-
   /**
    * Find and return an item by its ID
-   * 
+   *
    * @param int $id
    * @return array
    */
@@ -15,14 +14,14 @@ interface DataRepositoryInterface
 
   /**
    * Find and return all table rows as an array
-   * 
+   *
    * @return array
    */
   public function findAll(): array;
 
   /**
    * Find and return 1 or more rows by various argument which are optional by default
-   * 
+   *
    * @param array $selectors = []
    * @param array $conditions = []
    * @param array $parameters = []
@@ -33,7 +32,7 @@ interface DataRepositoryInterface
 
   /**
    * Find and Return 1 row by the method argument
-   * 
+   *
    * @param array $conditions
    * @return array
    */
@@ -41,7 +40,7 @@ interface DataRepositoryInterface
 
   /**
    * Returns a single row from the storage table as an object
-   * 
+   *
    * @param array $conditions
    * @param array $selectors
    * @return Object
@@ -50,7 +49,7 @@ interface DataRepositoryInterface
 
   /**
    * Returns the search results based on the user search conditions and parameters
-   * 
+   *
    * @param array $selectors = []
    * @param array $conditions = []
    * @param array $parameters = []
@@ -62,7 +61,7 @@ interface DataRepositoryInterface
 
   /**
    * Find and delete a row by its ID from storage device
-   * 
+   *
    * @param array $condition
    * @return bool
    */
@@ -71,7 +70,7 @@ interface DataRepositoryInterface
   /**
    * Update the queried row and return true on success. We can use the second argument
    * to specify which column to update by within the where clause
-   * 
+   *
    * @param array $fields
    * @param int id
    * @return bool
@@ -81,7 +80,7 @@ interface DataRepositoryInterface
   /**
    * Returns the storage data as an array along with formatted paginated results. This method
    * will also returns queried search results
-   * 
+   *
    * @param array $args
    * @param Object $request
    * @return array
@@ -90,7 +89,7 @@ interface DataRepositoryInterface
 
   /**
    * Find and item by its ID and return the object row else return 404 with the or404 chaining method
-   * 
+   *
    * @param int $id
    * @param array $selectors
    * @return self

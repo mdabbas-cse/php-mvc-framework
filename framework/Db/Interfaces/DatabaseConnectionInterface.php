@@ -8,7 +8,7 @@ interface DatabaseConnectionInterface
 {
   /**
    * Create a new database connection
-   * 
+   *
    * @return PDO
    */
   public function open(): PDO;

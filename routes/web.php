@@ -1,9 +1,7 @@
 <?php
 
-use LaraCore\App\Http\Controllers\Auth\AuthController;
 use LaraCore\App\Http\Controllers\HomeController;
 use LaraCore\App\Http\Controllers\UserController;
-use LaraCore\App\Http\Middlewares\AuthMiddleware;
 use LaraCore\Framework\Request;
 use LaraCore\Framework\Response;
 use LaraCore\Framework\Routers\Router;

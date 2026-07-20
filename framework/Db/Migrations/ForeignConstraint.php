@@ -2,12 +2,11 @@
 
 namespace LaraCore\Framework\Db\Migrations;
 
-
 class ForeignConstraint
 {
-
   protected $localColumn;
   protected $parent;
+
   public function __construct($localColumn, $parent)
   {
     $this->localColumn = $localColumn;

@@ -8,7 +8,7 @@ trait InvalidArgumentException
    * @method array isArray() for checking if the argument is an array
    * @param array $conditions
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isArray(array $array, $message = null)
@@ -22,7 +22,7 @@ trait InvalidArgumentException
    * @method empty isEmpty() for checking if the argument is empty
    * @param mixed $argument
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isEmpty($value, $message = null)
@@ -36,7 +36,7 @@ trait InvalidArgumentException
    * @method string isString() for checking if the argument is a string
    * @param mixed $string
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isString($string, $message = null)
@@ -50,7 +50,7 @@ trait InvalidArgumentException
    * @method int isInt() for checking if the argument is an integer
    * @param mixed $int
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isInt($int, $message = null)
@@ -64,7 +64,7 @@ trait InvalidArgumentException
    * @method float isFloat() for checking if the argument is a float
    * @param mixed $float
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isFloat($float, $message = null)
@@ -78,7 +78,7 @@ trait InvalidArgumentException
    * @method bool isBool() for checking if the argument is a boolean
    * @param mixed $bool
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isBool($bool, $message = null)
@@ -92,7 +92,7 @@ trait InvalidArgumentException
    * @method object isObject() for checking if the argument is an object
    * @param mixed $object
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isObject($object, $message = null)
@@ -106,7 +106,7 @@ trait InvalidArgumentException
    * @method resource isResource() for checking if the argument is a resource
    * @param mixed $resource
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isResource($resource, $message = null)
@@ -120,7 +120,7 @@ trait InvalidArgumentException
    * @method Null isNull() for checking if the argument is null
    * @param mixed $null
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isNull($null, $message = null)
@@ -134,7 +134,7 @@ trait InvalidArgumentException
    * @method callable isCallable() for checking if the argument is callable
    * @param mixed $callable
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isCallable($callable, $message = null)
@@ -148,7 +148,7 @@ trait InvalidArgumentException
    * @method scalar isScalar() for checking if the argument is a scalar
    * @param mixed $scalar
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isScalar($scalar, $message = null)
@@ -162,7 +162,7 @@ trait InvalidArgumentException
    * @method numeric isNumeric() for checking if the argument is numeric
    * @param mixed $numeric
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isNumeric($numeric, $message = null)
@@ -176,7 +176,7 @@ trait InvalidArgumentException
    * @method countable isCountable() for checking if the argument is countable
    * @param mixed $countable
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isCountable($countable, $message = null)
@@ -190,7 +190,7 @@ trait InvalidArgumentException
    * @method iterable isIterable() for checking if the argument is iterable
    * @param mixed $iterable
    * @param mixed $message
-   * @throws \InvalidArgumentException 
+   * @throws \InvalidArgumentException
    * @return void
    */
   public function isIterable($iterable, $message = null)

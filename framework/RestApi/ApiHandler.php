@@ -3,20 +3,16 @@
 namespace LaraCore\Framework\RestApi;
 
 use LaraCore\Framework\Configuration;
+use LaraCore\Framework\Interfaces\RequestInterface;
+use LaraCore\Framework\Interfaces\ResponseInterface;
 
 class ApiHandler
 {
+  public RequestInterface $request;
 
-  /**
-   * @var $request
-   */
-  public $request;
+  public ResponseInterface $response;
 
-  /**
-   * @var $response
-   */
-  public $response;
-  public function __construct($request, $response)
+  public function __construct(RequestInterface $request, ResponseInterface $response)
   {
     $this->request = $request;
     $this->response = $response;
@@ -24,7 +20,7 @@ class ApiHandler
 
   /**
    * Method to set api header, cors, content type etc
-   * 
+   *
    * @return void
    */
   public function setApiHeaderWithAuth()
@@ -44,32 +40,35 @@ class ApiHandler
 
     // Check for api token in header
     $api_token = $this->request->isHttpAuthorizedOrFail();
-    if (!$api_token) {
+    if (null === $api_token) {
       // No Authorization header provided
       $this->request->setUnauthorizedHeader();
       $this->response->jsonResponse(
         ['error' => 'No Authorization header provided'],
         401
       );
+      return;
     }
-    if (empty($api_token)) {
+    if ('' === $api_token) {
       // Invalid or missing Bearer token
       $this->request->setUnauthorizedHeader();
       $this->response->jsonResponse(
         ['error' => 'Invalid or missing Bearer token'],
         401
       );
+      return;
     }
-    // For demonstration, assume a hardcoded valid token
-    $apiKey = $config['key']; // api_token
 
-    if ($api_token !== $apiKey) {
+    $apiKey = (string) $config['key'];
+
+    if (!hash_equals($apiKey, $api_token)) {
       // Invalid token
       $this->request->setUnauthorizedHeader();
       $this->response->jsonResponse(
         ['error' => 'Invalid token'],
         401
       );
+      return;
     }
   }
 }

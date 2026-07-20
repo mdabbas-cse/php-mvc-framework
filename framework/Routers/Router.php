@@ -9,7 +9,6 @@ use LaraCore\Framework\RestApi\ApiHandler;
 
 class Router
 {
-
   /**
    * @var array
    */
@@ -46,19 +45,20 @@ class Router
     }
 
     self::$routes[] = [
-      'method' => strtoupper($method),
-      'uri' => self::formatUri($args[0]),
-      'action' => $args[1],
+      'method'     => strtoupper($method),
+      'uri'        => self::formatUri($args[0]),
+      'action'     => $args[1],
       'middleware' => [],
-      'name' => null,
-      'isApi' => !empty(self::$useApiPrefix) ? true : false,
+      'name'       => null,
+      'isApi'      => !empty(self::$useApiPrefix) ? true : false,
     ];
 
     return new self();
   }
+
   /**
    * Method to format uri
-   * 
+   *
    * @param string $uri
    * @return string
    */
@@ -69,7 +69,7 @@ class Router
 
   /**
    * Method to set middleware
-   * 
+   *
    * @param string $middleware
    */
   public function middleware($middleware)
@@ -80,7 +80,7 @@ class Router
 
   /**
    * Method to set middleware group
-   * 
+   *
    * @param string $middleware
    */
   public static function middlewareGroup($middleware, callable $callback)
@@ -103,12 +103,11 @@ class Router
     // foreach (self::$routes as &$route) {
     //   $route['middleware'] = array_merge($route['middleware'], $groupMiddleware);
     // }
-
   }
 
   /**
    * Method to set route name
-   * 
+   *
    * @param string $name
    */
   public function name($name)
@@ -119,7 +118,7 @@ class Router
 
   /**
    * Method for dispatching route
-   * 
+   *
    * @param Request $request
    * @return void
    */
@@ -137,7 +136,7 @@ class Router
 
   /**
    * Method to find route
-   * 
+   *
    * @param string $uri
    * @param string $method
    * @return array | false
@@ -162,13 +161,13 @@ class Router
       $routeUri = trim($routeUri, '/');
 
       // replace all route name with regex
-      $routeRegex = "@^" . preg_replace_callback(
+      $routeRegex = '@^' . preg_replace_callback(
         '/\{\w+(:([^}]+))?}/',
         function ($m) {
           return isset($m[2]) ? "({$m[2]})" : '(\w+)';
         },
         $routeUri
-      ) . "$@"; // end of regex
+      ) . '$@'; // end of regex
 
       if (preg_match_all($routeRegex, $uri, $matchesValue)) {
         $values = [];
@@ -187,7 +186,7 @@ class Router
 
   /**
    * Method to execute route
-   * 
+   *
    * @param array $route
    * @return mixed
    */
@@ -226,7 +225,7 @@ class Router
 
   /**
    * Method to execute middleware
-   * 
+   *
    * @param array $route
    * @return void
    */
@@ -260,7 +259,7 @@ class Router
 
   /**
    * Method to get route name
-   * 
+   *
    * @param string $name
    * @param array $params
    * @return string
@@ -283,7 +282,7 @@ class Router
 
   /**
    * Method to set api prefix
-   * 
+   *
    * @param string $prefix
    * @return void
    */
@@ -294,7 +293,7 @@ class Router
 
   /**
    * Method to route group
-   * 
+   *
    * @param string $prefix
    * @param callable $callback
    * @return static

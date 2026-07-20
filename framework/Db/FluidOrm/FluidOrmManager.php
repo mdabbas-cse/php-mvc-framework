@@ -2,11 +2,11 @@
 
 namespace LaraCore\Framework\Db\FluidOrm;
 
-use LaraCore\Framework\Db\FluidOrm\EntityManager\Crud;
-use LaraCore\Framework\Db\FluidOrm\EntityManager\EntityManagerFactory;
 use LaraCore\Framework\Db\DatabaseConnection;
 use LaraCore\Framework\Db\FluidOrm\DataMapper\DataMapperEnvironmentConfiguration;
 use LaraCore\Framework\Db\FluidOrm\DataMapper\DataMapperFactory;
+use LaraCore\Framework\Db\FluidOrm\EntityManager\Crud;
+use LaraCore\Framework\Db\FluidOrm\EntityManager\EntityManagerFactory;
 use LaraCore\Framework\Db\FluidOrm\QueryBuilder\QueryBuilder;
 use LaraCore\Framework\Db\FluidOrm\QueryBuilder\QueryBuilderFactory;
 
@@ -22,13 +22,12 @@ class FluidOrmManager
 
   /**
    * Summary of __construct
-   * 
+   *
    * @param DataMapperEnvironmentConfiguration $environmentConfiguration
    * @param string $tableSchema
    * @param string $tableSchemaID
    * @param ?array $options
    */
-
   public function __construct(DataMapperEnvironmentConfiguration $environmentConfiguration, string $tableSchema, string $tableSchemaID, ?array $options = [])
   {
     $this->environmentConfiguration = $environmentConfiguration;
@@ -40,7 +39,6 @@ class FluidOrmManager
   /**
    * @method for initialize the DataMapperFactory
    */
-
   public function initialize()
   {
     $dataMapperFactory = new DataMapperFactory();

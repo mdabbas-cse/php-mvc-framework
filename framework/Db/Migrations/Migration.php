@@ -18,11 +18,11 @@ class Migration
   protected $connection;
   protected $config;
 
-  const CREATE_TABLE = 'CREATE TABLE';
+  public const CREATE_TABLE = 'CREATE TABLE';
 
-  const MIGRATIONS_DIR = ROOT . DS . 'database' . DS . 'migrations';
+  public const MIGRATIONS_DIR = ROOT . DS . 'database' . DS . 'migrations';
 
-  const MIGRATIONS_PATH_NAMESPACE = 'LaraCore\\Database\\Migrations\\';
+  public const MIGRATIONS_PATH_NAMESPACE = 'LaraCore\\Database\\Migrations\\';
 
   public function __construct()
   {
@@ -101,8 +101,8 @@ class Migration
     $blueprint = new Blueprint();
     $callback($blueprint);
     $columns = $blueprint->getColumns();
-    $parts   = array_map(fn($col) => "ADD COLUMN {$col}", $columns);
-    $sql     = "ALTER TABLE {$tableName} " . implode(', ', $parts);
+    $parts = array_map(fn ($col) => "ADD COLUMN {$col}", $columns);
+    $sql = "ALTER TABLE {$tableName} " . implode(', ', $parts);
     $this->execute($sql);
   }
 
@@ -131,8 +131,8 @@ class Migration
     $blueprint = new Blueprint();
     $callback($blueprint);
     $columns = $blueprint->getColumns();
-    $parts   = array_map(fn($col) => "MODIFY COLUMN {$col}", $columns);
-    $sql     = "ALTER TABLE {$tableName} " . implode(', ', $parts);
+    $parts = array_map(fn ($col) => "MODIFY COLUMN {$col}", $columns);
+    $sql = "ALTER TABLE {$tableName} " . implode(', ', $parts);
     $this->execute($sql);
   }
 
@@ -179,13 +179,13 @@ class Migration
 
   /**
    * Build the columns
-   * 
+   *
    * @param callable $callback
    * @return string
    */
   private function buildColumns($callback)
   {
-    $sql = call_user_func($callback, new Blueprint);
+    $sql = call_user_func($callback, new Blueprint());
     return $sql;
   }
 
@@ -195,19 +195,20 @@ class Migration
    */
   protected function createMigrationsTable()
   {
-    $this->pdo->exec("CREATE TABLE IF NOT EXISTS migrations (
+    $this->pdo->exec('CREATE TABLE IF NOT EXISTS migrations (
             id INT AUTO_INCREMENT PRIMARY KEY,
             migration VARCHAR(255),
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )  ENGINE=INNODB;");
+        )  ENGINE=INNODB;');
   }
+
   /**
    * Get all the migrations
    * @return array
    */
   public function getApplyMigrationsTable()
   {
-    $statement = $this->pdo->prepare("SELECT migration FROM migrations");
+    $statement = $this->pdo->prepare('SELECT migration FROM migrations');
     $statement->execute();
     return $statement->fetchAll(PDO::FETCH_COLUMN);
   }
@@ -234,7 +235,7 @@ class Migration
       $toApplyMigrations = array_diff($files, $applyMigrations);
 
       foreach ($toApplyMigrations as $migration) {
-        if ($migration === '.' || $migration === '..') {
+        if ('.' === $migration || '..' === $migration) {
           continue;
         }
         $this->specificMigration($migration, $newMigrations);
@@ -242,7 +243,7 @@ class Migration
     }
     if (!empty($newMigrations)) {
       $this->saveMigrations($newMigrations);
-      Log::success("Applied migration successfully");
+      Log::success('Applied migration successfully');
     } else {
       Log::warning('All migrations are applied');
     }
@@ -250,7 +251,7 @@ class Migration
 
   /**
    * Define for specific migration
-   * 
+   *
    * @param string $migration
    * @param array $newMigrations
    * @return void
@@ -267,8 +268,6 @@ class Migration
     $newMigrations[] = $migration;
   }
 
-
-
   /**
    * Save migrations to database
    * @param array $migrations
@@ -277,7 +276,7 @@ class Migration
   public function saveMigrations(array $migrations)
   {
     $str = implode(
-      ",",
+      ',',
       array_map(function ($m) {
         return "('$m')";
       }, $migrations)
@@ -288,14 +287,14 @@ class Migration
 
   /**
    * Delete migrations from database
-   * 
+   *
    * @param array $migrations
    * @return void
    */
   public function deleteMigrations(array $migrations)
   {
     $str = implode(
-      ",",
+      ',',
       array_map(function ($m) {
         return "'$m'";
       }, $migrations)
@@ -303,7 +302,6 @@ class Migration
     $statement = $this->pdo->prepare("DELETE FROM migrations WHERE migration IN ($str)");
     $statement->execute();
   }
-
 
   /**
    * Rollback all migrations
@@ -318,8 +316,8 @@ class Migration
 
     foreach ($files as $migration) {
       if (
-        $migration === '.'
-        || $migration === '..'
+        '.' === $migration
+        || '..' === $migration
         || !in_array($migration, $applyMigrations)
       ) {
         continue;
@@ -337,7 +335,7 @@ class Migration
     }
     if (!empty($newMigrations)) {
       $this->deleteMigrations($newMigrations);
-      Log::success("Applied migration rollback successfully");
+      Log::success('Applied migration rollback successfully');
     } else {
       Log::warning('All migrations are applied');
     }

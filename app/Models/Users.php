@@ -23,70 +23,70 @@ use LaraCore\Framework\Session;
  */
 class Users extends Model
 {
-    // -------------------------------------------------------------------------
-    // Schema
-    // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+  // Schema
+  // -------------------------------------------------------------------------
 
-    protected static $table      = 'users';
-    protected static $primaryKey = 'id';
-    protected static $timestamps = true;
+  protected static $table = 'users';
+  protected static $primaryKey = 'id';
+  protected static $timestamps = true;
 
-    protected $fillable = ['firstname', 'lastname', 'email', 'password', 'status'];
+  protected $fillable = ['firstname', 'lastname', 'email', 'password', 'status'];
 
-    protected $hidden = ['password'];
+  protected $hidden = ['password'];
 
-    protected $casts = ['status' => 'int'];
+  protected $casts = ['status' => 'int'];
 
-    // -------------------------------------------------------------------------
-    // Lifecycle hooks
-    // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+  // Lifecycle hooks
+  // -------------------------------------------------------------------------
 
-    protected function onCreating(): void
-    {
-        if (!empty($this->attributes['password'])) {
-            $this->attributes['password'] = Hash::make($this->attributes['password']);
-        }
-        $this->attributes['status'] = 1;
+  protected function onCreating(): void
+  {
+    if (!empty($this->attributes['password'])) {
+      $this->attributes['password'] = Hash::make($this->attributes['password']);
     }
+    $this->attributes['status'] = 1;
+  }
 
-    // -------------------------------------------------------------------------
-    // Local scope:  Users::active()->get()
-    // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+  // Local scope:  Users::active()->get()
+  // -------------------------------------------------------------------------
 
-    public function scopeActive(QueryBuilder $query): QueryBuilder
-    {
-        return $query->where('status', 1);
+  public function scopeActive(QueryBuilder $query): QueryBuilder
+  {
+    return $query->where('status', 1);
+  }
+
+  // -------------------------------------------------------------------------
+  // Business logic
+  // -------------------------------------------------------------------------
+
+  /**
+   * Attempt to authenticate using the current email/password attributes.
+   * Stores the authenticated user in the session on success.
+   */
+  public function login(): bool
+  {
+    /** @var Users|null $user */
+    $user = static::where('email', $this->attributes['email'] ?? '')->first();
+    if (null === $user) {
+      return false;
     }
-
-    // -------------------------------------------------------------------------
-    // Business logic
-    // -------------------------------------------------------------------------
-
-    /**
-     * Attempt to authenticate using the current email/password attributes.
-     * Stores the authenticated user in the session on success.
-     */
-    public function login(): bool
-    {
-        /** @var Users|null $user */
-        $user = static::where('email', $this->attributes['email'] ?? '')->first();
-        if ($user === null) {
-            return false;
-        }
-        $inputPassword = $this->attributes['password'] ?? '';
-        if (Hash::verify($inputPassword, $user->getAttribute('password'))) {
-            Session::set('user', $user);
-            return true;
-        }
-        return false;
+    $inputPassword = $this->attributes['password'] ?? '';
+    if (Hash::verify($inputPassword, $user->getAttribute('password'))) {
+      Session::set('user', $user);
+      return true;
     }
+    return false;
+  }
 
-    // -------------------------------------------------------------------------
-    // Relations — uncomment as your schema grows
-    // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+  // Relations — uncomment as your schema grows
+  // -------------------------------------------------------------------------
 
-    // public function posts(): \LaraCore\Framework\Db\Relations\HasMany
-    // {
-    //     return $this->hasMany(\LaraCore\App\Models\Post::class);
-    // }
+  // public function posts(): \LaraCore\Framework\Db\Relations\HasMany
+  // {
+  //     return $this->hasMany(\LaraCore\App\Models\Post::class);
+  // }
 }

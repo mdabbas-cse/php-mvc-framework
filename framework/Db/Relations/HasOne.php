@@ -18,16 +18,16 @@ use LaraCore\Framework\Db\Model;
  */
 class HasOne extends Relation
 {
-    /**
-     * Fetch the single related model or null.
-     *
-     * @return Model|null
-     */
-    public function getResults(): ?Model
-    {
-        return $this->related::where(
-            $this->foreignKey,
-            $this->parent->{$this->localKey}
-        )->first();
-    }
+  /**
+   * Fetch the single related model or null.
+   *
+   * @return Model|null
+   */
+  public function getResults(): ?Model
+  {
+    return $this->related::where(
+      $this->foreignKey,
+      $this->parent->{$this->localKey}
+    )->first();
+  }
 }

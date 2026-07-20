@@ -13,8 +13,6 @@ final class Request implements RequestInterface
 
   public function __construct()
   {
-
-
   }
 
   /**
@@ -24,7 +22,7 @@ final class Request implements RequestInterface
   public function uri(): string
   {
     $request = $_SERVER['REQUEST_URI'];
-    if ($request === '/') {
+    if ('/' === $request) {
       return '/';
     }
 
@@ -46,7 +44,7 @@ final class Request implements RequestInterface
 
   /**
    * @method for get all request body
-   * 
+   *
    * @return object
    */
   public function all(): array
@@ -91,7 +89,7 @@ final class Request implements RequestInterface
    */
   public function isPost(): bool
   {
-    return $this->method() === 'POST' ? true : false;
+    return 'POST' === $this->method() ? true : false;
   }
 
   /**
@@ -100,7 +98,7 @@ final class Request implements RequestInterface
    */
   public function isGet(): bool
   {
-    return $this->method() === 'GET' ? true : false;
+    return 'GET' === $this->method() ? true : false;
   }
 
   /**
@@ -108,47 +106,47 @@ final class Request implements RequestInterface
    */
   public function isPut(): bool
   {
-    return $this->method() === 'PUT' ? true : false;
+    return 'PUT' === $this->method() ? true : false;
   }
 
   /**
    * @method for check request method is delete
-   * 
+   *
    * @return bool
    */
   public function isDelete(): bool
   {
-    return $this->method() === 'DELETE' ? true : false;
+    return 'DELETE' === $this->method() ? true : false;
   }
 
   /**
    * @method for check request method is patch
-   * 
+   *
    * @return bool
    */
   public function isPatch(): bool
   {
-    return $this->method() === 'PATCH' ? true : false;
+    return 'PATCH' === $this->method() ? true : false;
   }
 
   /**
    * @method for check request method is head
-   * 
+   *
    * @return bool
    */
   public function isHead(): bool
   {
-    return $this->method() === 'HEAD' ? true : false;
+    return 'HEAD' === $this->method() ? true : false;
   }
 
   /**
    * @method for check request method is options
-   * 
+   *
    * @return bool
    */
   public function isOptions(): bool
   {
-    return $this->method() === 'OPTIONS' ? true : false;
+    return 'OPTIONS' === $this->method() ? true : false;
   }
 
   /**
@@ -156,7 +154,7 @@ final class Request implements RequestInterface
    */
   public function isConnect()
   {
-    return $this->method() === 'CONNECT' ? true : false;
+    return 'CONNECT' === $this->method() ? true : false;
   }
 
   /**
@@ -164,7 +162,7 @@ final class Request implements RequestInterface
    */
   public function isTrace()
   {
-    return $this->method() === 'TRACE' ? true : false;
+    return 'TRACE' === $this->method() ? true : false;
   }
 
   /**
@@ -199,21 +197,33 @@ final class Request implements RequestInterface
 
   /**
    * @method for check http authorization
-   * 
-   * @return bool
+   *
+   * Reads the "Authorization: Bearer <token>" header.
+   *
+   * @return string|null null when the header is missing entirely,
+   *                      empty string when present but not a valid Bearer token,
+   *                      otherwise the token value.
    */
   public function isHttpAuthorizedOrFail()
   {
-    // api key get from header
-    $apiKey = isset($_SERVER['HTTP_API_KEY']) ? $_SERVER['HTTP_API_KEY'] : false;
-    error_log($apiKey);
-    return $apiKey;
-  }
+    $header = $_SERVER['HTTP_AUTHORIZATION']
+      ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION']
+      ?? null;
 
+    if (null === $header) {
+      return null;
+    }
+
+    if (0 !== stripos($header, 'Bearer ')) {
+      return '';
+    }
+
+    return trim(substr($header, 7));
+  }
 
   /**
    * @medium for set json header
-   * 
+   *
    * @return void
    */
   public function setJsonHeader()
@@ -222,7 +232,7 @@ final class Request implements RequestInterface
   }
 
   /**
-   * @method  for setUnauthorized 
+   * @method  for setUnauthorized
    */
   public function setUnauthorizedHeader()
   {
@@ -230,12 +240,11 @@ final class Request implements RequestInterface
   }
 
   /**
-   * 
+   *
    */
   public function withAttribute($key, $value)
   {
     $this->{$key} = $value;
     return $this;
   }
-
 }

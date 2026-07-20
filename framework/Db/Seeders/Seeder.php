@@ -18,10 +18,12 @@ abstract class Seeder
       $this->call($seeder);
     }
   }
+
   public function callOne($seeder)
   {
     $this->call($seeder);
   }
+
   public function callManyThrough($seeder)
   {
     $this->call($seeder);

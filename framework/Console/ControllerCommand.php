@@ -2,8 +2,6 @@
 
 namespace LaraCore\Framework\Console;
 
-use LaraCore\Framework\Console\Log;
-
 class ControllerCommand
 {
   /**
@@ -27,7 +25,7 @@ class ControllerCommand
       return ucfirst($item);
     }, $controllerNameArray);
 
-    $controllerNameSpace = "LaraCore\\App\\Http\\Controllers";
+    $controllerNameSpace = 'LaraCore\\App\\Http\\Controllers';
     $controllersBasePath = 'app/Http/Controllers';
 
     if (count($controllerNameArray) > 1) {
@@ -77,5 +75,4 @@ class ControllerCommand
     }
     Log::success("Controller '$controllerName' created successfully.");
   }
-
 }

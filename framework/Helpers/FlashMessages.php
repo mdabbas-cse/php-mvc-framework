@@ -19,7 +19,7 @@ class FlashMessages
   {
     $_SESSION[self::FLASH_KEY][$key] = [
       'remove' => false,
-      'value' => $message
+      'value'  => $message
     ];
   }
 

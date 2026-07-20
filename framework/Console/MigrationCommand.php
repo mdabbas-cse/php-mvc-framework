@@ -2,7 +2,6 @@
 
 namespace LaraCore\Framework\Console;
 
-use LaraCore\Framework\Console\Log;
 use LaraCore\Framework\Db\Migrations\Migration;
 
 class MigrationCommand extends Migration
@@ -21,7 +20,7 @@ class MigrationCommand extends Migration
 
   /**
    * Define self instance for singleton pattern
-   * 
+   *
    */
   public static function getInstance()
   {

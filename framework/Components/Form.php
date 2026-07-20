@@ -7,8 +7,6 @@
 
 namespace LaraCore\Framework\Components;
 
-use LaraCore\Framework\Components\InputField;
-
 class Form
 {
   public static function begin($action, $method)

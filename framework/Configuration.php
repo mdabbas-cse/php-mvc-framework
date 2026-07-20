@@ -31,10 +31,8 @@ class Configuration
   {
     $path = ROOT . DS . 'config' . DS . 'Config.php';
     if (!file_exists($path)) {
-      throw new Exception("Config file not found");
+      throw new Exception('Config file not found');
     }
-    return include(ROOT . DS . 'config' . DS . 'Config.php');
+    return include ROOT . DS . 'config' . DS . 'Config.php';
   }
-
-
 }

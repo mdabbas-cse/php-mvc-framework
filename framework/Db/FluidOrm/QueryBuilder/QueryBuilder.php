@@ -10,24 +10,24 @@ class QueryBuilder implements QueryBuilderInterface
   protected string $sqlQuery = '';
 
   protected const SQL_DEFAULT = [
-    'conditions' => [],
-    'selectors' => [],
-    'replace' => false,
-    'distinct' => false,
-    'from' => [],
-    'where' => null,
-    'and' => [],
-    'or' => [],
-    'orderby' => [],
-    'fields' => [],
+    'conditions'  => [],
+    'selectors'   => [],
+    'replace'     => false,
+    'distinct'    => false,
+    'from'        => [],
+    'where'       => null,
+    'and'         => [],
+    'or'          => [],
+    'orderby'     => [],
+    'fields'      => [],
     'primary_key' => '',
-    'table' => '',
-    'type' => '',
-    'raw' => '',
+    'table'       => '',
+    'type'        => '',
+    'raw'         => '',
 
     'table_join' => '',
-    'join_key' => '',
-    'join' => []
+    'join_key'   => '',
+    'join'       => []
   ];
 
   protected const SQL_TYPES = [
@@ -41,7 +41,7 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * Main constructor class
-   * 
+   *
    * @return void
    */
   public function __construct()
@@ -64,19 +64,20 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @method isQueryTypeValid
-   * 
+   *
    * @return bool
    */
   public function isQueryTypeValid(string $type): bool
   {
-    if (in_array($type, self::SQL_TYPES))
+    if (in_array($type, self::SQL_TYPES)) {
       return true;
+    }
     return false;
   }
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function insertQuery(): string
@@ -84,7 +85,7 @@ class QueryBuilder implements QueryBuilderInterface
     if ($this->isQueryTypeValid('insert')) {
       if (is_array($this->key['fields']) && count($this->key['fields']) > 0) {
         $index = array_keys($this->key['fields']);
-        $values = array(implode(',', $index), ':' . implode(', :', $index));
+        $values = [implode(',', $index), ':' . implode(', :', $index)];
         $this->sqlQuery = sprintf(
           'INSERT INTO %s (%s) VALUES (%s)',
           $this->key['table'],
@@ -99,7 +100,7 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function selectQuery(): string
@@ -120,7 +121,7 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function updateQuery(): string
@@ -145,7 +146,7 @@ class QueryBuilder implements QueryBuilderInterface
           $this->key['primary_key']
         );
 
-        if (isset($this->key['primary_key']) && $this->key['primary_key'] === '0') {
+        if (isset($this->key['primary_key']) && '0' === $this->key['primary_key']) {
           unset($this->key['primary_key']);
           $this->sqlQuery = sprintf(
             'UPDATE %s SET %s',
@@ -161,7 +162,7 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function deleteQuery(): string
@@ -209,9 +210,9 @@ class QueryBuilder implements QueryBuilderInterface
       $this->sqlQuery .= ' ORDER BY ' . $this->key['orderby'];
     }
 
-    if (isset($this->key['limit']) && $this->key['offset'] !== 0) {
+    if (isset($this->key['limit']) && 0 !== $this->key['offset']) {
       $this->sqlQuery .= ' LIMIT ' . $this->key['limit'] . ' OFFSET ' . $this->key['offset'];
-    } else if (isset($this->key['limit']) && $this->key['offset'] === 0) {
+    } elseif (isset($this->key['limit']) && 0 === $this->key['offset']) {
       $this->sqlQuery .= ' LIMIT ' . $this->key['limit'];
     }
     return $this->sqlQuery;
@@ -219,7 +220,7 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function rowQuery(): string
@@ -234,21 +235,21 @@ class QueryBuilder implements QueryBuilderInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @return string
    */
   public function searchQuery(): string
   {
     if ($this->isQueryTypeValid('search ')) {
-      if (is_array($this->key['selectors']) && $this->key['selectors'] != '') {
+      if (is_array($this->key['selectors']) && '' !== $this->key['selectors']) {
         $this->sqlQuery = "SELECT * FROM {$this->key['table']} WHERE ";
         if ($this->has('selectors')) {
           $values = [];
           foreach ($this->key['selectors'] as $selector) {
-            $values[] = $selector . " LIKE " . "{$selector}";
+            $values[] = $selector . ' LIKE ' . "{$selector}";
           }
           if (count($this->key['selectors']) >= 1) {
-            $this->sqlQuery .= implode(" OR ", $values);
+            $this->sqlQuery .= implode(' OR ', $values);
           }
         }
         //$this->sqlQuery .= $this->orderByQuery();
@@ -258,6 +259,7 @@ class QueryBuilder implements QueryBuilderInterface
     }
     return false;
   }
+
   private function has($key): bool
   {
     return isset($this->key[$key]) && !empty($this->key[$key]);

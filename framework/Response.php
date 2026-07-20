@@ -2,9 +2,10 @@
 
 namespace LaraCore\Framework;
 
+use LaraCore\Framework\Interfaces\ResponseInterface;
 use LaraCore\Framework\Routers\Router;
 
-class Response
+class Response implements ResponseInterface
 {
   public static function setStatusCode($code)
   {
@@ -39,7 +40,7 @@ class Response
 
   /**
    * @method for route name
-   * 
+   *
    * @param $name
    * @param $params
    * @return void
@@ -54,7 +55,7 @@ class Response
 
   /**
    * @json response
-   * 
+   *
    * @param $data
    * @param $statusCode
    * @return void

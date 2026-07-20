@@ -2,7 +2,8 @@
 
 namespace LaraCore\Framework\Dotenv;
 
-class Dotenv {
+class Dotenv
+{
   /**
    * The path to the .env file.
    *
@@ -24,29 +25,34 @@ class Dotenv {
   private $filePath;
 
   protected $env;
-  public function __construct($path, $env = null) {
 
+  public function __construct($path, $env = null)
+  {
     $this->path = rtrim($path, DIRECTORY_SEPARATOR);
     $this->env = is_null($env) ? '.env' : $env;
-    $this->filePath = $this->path.DIRECTORY_SEPARATOR.$this->env;
+    $this->filePath = $this->path . DIRECTORY_SEPARATOR . $this->env;
   }
 
-  public static function createImmutable($path, $env = null) {
+  public static function createImmutable($path, $env = null)
+  {
     return new static($path, $env);
   }
-  public function load() {
+
+  public function load()
+  {
     $path = $this->filePath;
 
-    if(file_exists($path)) {
+    if (file_exists($path)) {
       $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-      foreach($lines as $line) {
-        if(strpos(trim($line), '#') === 0)
+      foreach ($lines as $line) {
+        if (0 === strpos(trim($line), '#')) {
           continue;
+        }
         list($name, $value) = explode('=', $line, 2);
 
         $name = trim($name);
         $value = trim($value);
-        if(!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
+        if (!array_key_exists($name, $_SERVER) && !array_key_exists($name, $_ENV)) {
           putenv(sprintf('%s=%s', $name, $value));
           $_ENV[$name] = $value;
           $_SERVER[$name] = $value;
@@ -57,35 +63,36 @@ class Dotenv {
     }
   }
 
-  public function get($key, $default = null) {
+  public function get($key, $default = null)
+  {
     $value = getenv($key);
-    if($value === false) {
+    if (false === $value) {
       return $default;
     }
-    switch(strtolower($value)) {
-      case $value === 'true':
-      case $value === '(true)':
+    switch (strtolower($value)) {
+      case 'true' === $value:
+      case '(true)' === $value:
         return true;
-      case $value === 'false':
-      case $value === '(false)':
+      case 'false' === $value:
+      case '(false)' === $value:
         return false;
-      case $value === 'empty':
-      case $value === '(empty)':
+      case 'empty' === $value:
+      case '(empty)' === $value:
         return '';
-      case $value === 'null':
-      case $value === '(null)':
+      case 'null' === $value:
+      case '(null)' === $value:
         return;
     }
-    if(strlen($value) > 1 && strpos($value, '"') === 0 && strrpos($value, '"') === strlen($value) - 1) {
+    if (strlen($value) > 1 && 0 === strpos($value, '"') && strrpos($value, '"') === strlen($value) - 1) {
       return substr($value, 1, -1);
     }
     return $value;
   }
 
-
-  public function set($key, $value = null) {
-    if(is_array($key)) {
-      foreach($key as $k => $v) {
+  public function set($key, $value = null)
+  {
+    if (is_array($key)) {
+      foreach ($key as $k => $v) {
         $this->set($k, $v);
       }
     } else {

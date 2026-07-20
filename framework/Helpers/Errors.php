@@ -29,7 +29,7 @@ class Errors
     if (!$errors) {
       return;
     }
-    if (session_status() === PHP_SESSION_ACTIVE) {
+    if (PHP_SESSION_ACTIVE === session_status()) {
       foreach ($errors as $key => $value) {
         $_SESSION['inputErrors'][$key] = $value;
       }

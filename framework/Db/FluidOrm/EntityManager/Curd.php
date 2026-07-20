@@ -2,7 +2,6 @@
 
 namespace LaraCore\Framework\Db\FluidOrm\EntityManager;
 
-use LaraCore\Framework\Db\FluidOrm\EntityManager\CrudInterface;
 use LaraCore\Framework\Db\FluidOrm\DataMapper\DataMapper;
 use LaraCore\Framework\Db\FluidOrm\QueryBuilder\QueryBuilder;
 use Throwable;
@@ -21,7 +20,7 @@ class Crud implements CrudInterface
 
   /**
    * Summary of __construct
-   * 
+   *
    * @param DataMapper $dataMapper
    * @param QueryBuilder $queryBuilder
    * @param string $tableSchema
@@ -77,13 +76,13 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
+        'table'  => $this->getSchema(),
         'fields' => $fields,
-        'type' => 'insert'
+        'type'   => 'insert'
       ];
       $query = $this->queryBuilder->buildQuery($args)->insertQuery();
       $this->dataMapper->persist($query, $this->dataMapper->builderQueryParameters($fields));
-      if ($this->dataMapper->numRows() === 1) {
+      if (1 === $this->dataMapper->numRows()) {
         return true;
       }
       return false;
@@ -105,12 +104,12 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
-        'type' => 'select',
-        'selectors' => $selectors,
+        'table'      => $this->getSchema(),
+        'type'       => 'select',
+        'selectors'  => $selectors,
         'conditions' => $conditions,
-        'params' => $parameters,
-        'extras' => $optional
+        'params'     => $parameters,
+        'extras'     => $optional
       ];
       $query = $this->queryBuilder->buildQuery($args)->selectQuery();
       $this->dataMapper->persist($query, $this->dataMapper->builderQueryParameters($conditions, $parameters));
@@ -134,14 +133,14 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
-        'type' => 'update',
-        'fields' => $fields,
+        'table'       => $this->getSchema(),
+        'type'        => 'update',
+        'fields'      => $fields,
         'primary_key' => $primaryKey
       ];
       $query = $this->queryBuilder->buildQuery($args)->updateQuery();
       $this->dataMapper->persist($query, $this->dataMapper->builderQueryParameters($fields));
-      if ($this->dataMapper->numRows() === 1) {
+      if (1 === $this->dataMapper->numRows()) {
         return true;
       }
       return false;
@@ -160,13 +159,13 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
-        'type' => 'delete',
+        'table'      => $this->getSchema(),
+        'type'       => 'delete',
         'conditions' => $conditions
       ];
       $query = $this->queryBuilder->buildQuery($args)->deleteQuery();
       $this->dataMapper->persist($query, $this->dataMapper->builderQueryParameters($conditions));
-      if ($this->dataMapper->numRows() === 1) {
+      if (1 === $this->dataMapper->numRows()) {
         return true;
       }
       return false;
@@ -187,9 +186,9 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
-        'type' => 'search',
-        'selectors' => $selectors,
+        'table'      => $this->getSchema(),
+        'type'       => 'search',
+        'selectors'  => $selectors,
         'conditions' => $conditions
       ];
       $query = $this->queryBuilder->buildQuery($args)->searchQuery();
@@ -205,7 +204,7 @@ class Crud implements CrudInterface
 
   /**
    * @inheritDoc
-   * 
+   *
    * @param string $rowQuery
    * @param array|null $conditions
    * @return array
@@ -214,9 +213,9 @@ class Crud implements CrudInterface
   {
     try {
       $args = [
-        'table' => $this->getSchema(),
-        'type' => 'row',
-        'row_query' => $rowQuery,
+        'table'      => $this->getSchema(),
+        'type'       => 'row',
+        'row_query'  => $rowQuery,
         'conditions' => $conditions
       ];
       $query = $this->queryBuilder->buildQuery($args)->rowQuery();

@@ -16,7 +16,7 @@ class Values
   {
     if (array_key_exists('inputValue', $_SESSION) && !empty($_SESSION)) {
       $values = $_SESSION['inputValue'];
-      $_SESSION['inputValue'] = "";
+      $_SESSION['inputValue'] = '';
       return $values[$key];
     }
     return '';
