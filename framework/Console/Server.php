@@ -14,7 +14,8 @@ class Server
     $host = 'localhost';
     $port = $argv[2] ?? 8000;
 
-    $serverCommand = sprintf('php -S %s:%d -t %s', $host, $port, ROOT);
+    $router = ROOT . DIRECTORY_SEPARATOR . 'scripts' . DIRECTORY_SEPARATOR . 'dev-server-router.php';
+    $serverCommand = sprintf('php -S %s:%d -t %s %s', $host, $port, ROOT, $router);
 
     Log::success("LaraCore development server started at http://$host:$port\n");
     Log::warning("Press Ctrl+C to stop the server.\n");

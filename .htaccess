@@ -1,7 +1,35 @@
+# Never serve dotfiles (.env, .git, .gitignore, .php-cs-fixer.php, etc.),
+# regardless of whether they exist as real files on disk.
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Deny direct access to application source, config, and dependency directories.
+# These must only ever be reached through index.php's front controller.
 RewriteEngine On
+RewriteRule ^(app|framework|routes|database|config|vendor|scripts|tests)(/|$) - [F,L]
+RewriteRule ^resources/(views|error-templates|lang)(/|$) - [F,L]
+
+# Deny direct access to sensitive root-level files.
+<FilesMatch "^(composer\.(json|lock)|phpstan(-baseline)?\.neon|phpunit\.xml(\.dist)?)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Never list directory contents.
+Options -Indexes
 
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond $1 !^(app|framework|routes|vendor|.env|robots\.txt)
-
 RewriteRule ^(.+)$ index.php/$1 [L]
